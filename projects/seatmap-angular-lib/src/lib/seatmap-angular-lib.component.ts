@@ -16,6 +16,7 @@ import MyReactComponent from './MyReactComponent';
 @Component({
   selector: 'seatmap',
   template: '<div [id]="rootId"></div>',
+  standalone: false,
 })
 export class SeatmapAngularLibComponent implements OnChanges, AfterViewInit, OnDestroy {
   @Input() flight = {};
