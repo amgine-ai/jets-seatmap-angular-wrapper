@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "postbuild": "cp -R dist/seatmap-angular-lib dist/seatmap-angular-lib2 && rm -f dist/seatmap-angular-lib2/package.json && rm -f dist/seatmap-angular-lib2/README.md && cp -R dist/seatmap-angular-lib2/* ./ && rm -rf dist/seatmap-angular-lib2",
+    "postbuild": "shx cp -R dist/seatmap-angular-lib dist/seatmap-angular-lib2 && shx rm -f dist/seatmap-angular-lib2/package.json && shx rm -f dist/seatmap-angular-lib2/README.md && shx cp -R dist/seatmap-angular-lib2/* . && shx rm -rf dist/seatmap-angular-lib2",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -42,14 +42,17 @@
     "karma-jasmine-html-reporter": "~1.7.0",
     "ng-packagr": "^20.3.2",
     "prettier": "^2.8.8",
+    "shx": "^0.4.0",
     "typescript": "~5.8.3"
   },
-  "main": "bundles/seatmap-angular-lib.umd.js",
-  "module": "fesm2015/seatmap-angular-lib.js",
-  "es2015": "fesm2015/seatmap-angular-lib.js",
-  "esm2015": "esm2015/seatmap-angular-lib.js",
-  "fesm2015": "fesm2015/seatmap-angular-lib.js",
-  "typings": "seatmap-angular-lib.d.ts",
-  "sideEffects": false,
-  "peerDependencies": {}
+  "main": "fesm2022/seatmap-angular-lib.mjs",
+  "module": "fesm2022/seatmap-angular-lib.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./fesm2022/seatmap-angular-lib.mjs"
+    }
+  },
+  "sideEffects": false
 }
